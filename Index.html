@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de tu pedido - Mario Maderas</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#1c1f26;color:#e8e6df;margin:0;padding:60px 16px;text-align:center;}
+  a{color:#e8a33d;}
+</style>
+</head>
+<body>
+  <p>Cargando el seguimiento de tu pedido…</p>
+  <p><a id="fallback" href="#">Si no cargó solo, tocá acá</a></p>
+  <script>
+    // Este archivo NO va en script.google.com a propósito — vive en un
+    // dominio aparte (GitHub Pages) para que Android no le aplique la
+    // lógica de "elegir cuenta de Google / abrir con Drive" que a veces
+    // pasa al tocar un link de script.google.com directo desde WhatsApp.
+    // Acá simplemente se lee el token de la URL y se redirige.
+    var EXEC_URL = "https://script.google.com/macros/s/AKfycbx8GRbtTYDtt1PKm1OX6RLXZGI6xGB85cVfUokXfm5NJSZkmO1tymBokpU2vZOXuuc/exec";
+    var params = new URLSearchParams(window.location.search);
+    var token = params.get("track");
+    var destino = EXEC_URL + (token ? ("?track=" + encodeURIComponent(token)) : "");
+    document.getElementById("fallback").href = destino;
+    window.location.replace(destino);
+  </script>
+</body>
+</html>
